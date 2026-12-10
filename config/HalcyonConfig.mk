@@ -14,3 +14,4 @@ ifeq ($(BOARD_USES_QCOM_HARDWARE),true)
 endif
 
 include vendor/halcyon/config/BoardConfigSoong.mk
+include vendor/halcyon/config/sepolicy.mk

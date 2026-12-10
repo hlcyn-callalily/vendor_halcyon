@@ -2,6 +2,7 @@ package generator
 
 import (
 	"fmt"
+	"strings"
 
 	"android/soong/android"
 )
@@ -13,10 +14,10 @@ func halcyonExpandVariables(ctx android.ModuleContext, in string) string {
 		if halcyonVars.IsSet(name) {
 			return halcyonVars.String(name), nil
 		}
-		// This variable is not for us, restore what the original
-		// variable string will have looked like for an Expand
-		// that comes later.
-		return fmt.Sprintf("$(%s)", name), nil
+		if name == "genDir" || name == "in" || name == "out" || name == "location" || strings.HasPrefix(name, "location ") {
+			return fmt.Sprintf("$(%s)", name), nil
+		}
+		return halcyonVars.String(name), nil
 	})
 
 	if err != nil {

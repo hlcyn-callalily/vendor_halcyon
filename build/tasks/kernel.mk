@@ -28,6 +28,10 @@
 #   TARGET_KERNEL_CONFIG_EXT           = List of path to external kernel defconfigs.
 #                                          Same as TARGET_KERNEL_CONFIG, but paths are specified
 #                                          instead of filenames.
+
+ifeq ($(KERNEL_MAKE_CMD),)
+    include vendor/halcyon/config/BoardConfigKernel.mk
+endif
 #   TARGET_KERNEL_KCONFIG_EXT_PREFIX   = Optional, path to the directory where an external
 #                                          Kconfig.ext is located.
 #
@@ -137,13 +141,18 @@ endif
 KERNEL_CONFIG := $(KERNEL_OUT)/.config
 KERNEL_RELEASE := $(KERNEL_OUT)/include/config/kernel.release
 ifeq ($(BOARD_USES_QCOM_HARDWARE),true)
+ifneq ($(TARGET_KERNEL_VERSION),)
 ifeq ($(call is-version-greater-or-equal,$(TARGET_KERNEL_VERSION),5.15),true)
 ifeq ($(call is-version-lower-or-equal,$(TARGET_KERNEL_VERSION),6.1),true)
 GKI_SUFFIX := /$(shell echo android$(PLATFORM_VERSION)-$(TARGET_KERNEL_VERSION))
 endif
 endif
 endif
+endif
 
+ifeq ($(KERNEL_ARCH),)
+KERNEL_ARCH := $(TARGET_ARCH)
+endif
 ifeq ($(KERNEL_ARCH),x86_64)
 KERNEL_DEFCONFIG_ARCH := x86
 else

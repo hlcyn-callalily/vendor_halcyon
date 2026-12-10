@@ -9,8 +9,7 @@ PRODUCT_PACKAGES += \
 # Binaries
 PRODUCT_PACKAGES += \
     bash \
-    nano \
-	zstd
+    nano
 
 PRODUCT_PACKAGES += \
     nano_recovery
@@ -89,19 +88,19 @@ PRODUCT_PACKAGES += \
     LMOFreeform \
     LMOFreeformSidebar
 
-# Nest Launcher
+# Launcher3
 ifeq ($(PRODUCT_TYPE), go)
 PRODUCT_PACKAGES += \
-    NestQuickStepGo
+    Launcher3QuickStepGo
 
 PRODUCT_DEXPREOPT_SPEED_APPS += \
-    NestQuickStepGo
+    Launcher3QuickStepGo
 else
 PRODUCT_PACKAGES += \
-    NestQuickStep
+    Launcher3QuickStep
 
 PRODUCT_DEXPREOPT_SPEED_APPS += \
-    NestQuickStep
+    Launcher3QuickStep
 endif
 
 # Overlays
